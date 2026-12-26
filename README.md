@@ -8,20 +8,32 @@ Fragmentation occurs when free space is split into blocks that cannot satisfy a 
 
 The allocator records allocation IDs and free blocks. The independent first-fit heap scans for sufficient contiguous space, splits blocks when needed and sorts and joins adjacent free regions after releasing memory; fragmentation is one minus largest free block divided by total free space.
 
+### First-fit splitting and coalescing
+
+The independent heap keeps free and allocated blocks. Allocation splits an adequate contiguous block; release merges adjacent free spans.
+
 ```mermaid
 flowchart TD
-    A["Heap size and allocation operations"]
-    B["Replay allocate and release"]
-    C["Split and coalesce free blocks"]
-    D["Fragmentation and heap report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Initialize free heap span"] --> B{"Next operation type"}
+    B -->|Allocate| C["Find first free block large enough"]
+    C --> D{"Sufficient contiguous block?"}
+    D -->|No| E["Record allocation failure"]
+    D -->|Yes| F["Assign ID and split remaining free space"]
+    B -->|Release| G{"Allocation ID currently exists?"}
+    G -->|No| H["Record release failure"]
+    G -->|Yes| I["Return span and sort free blocks"]
+    I --> J{"Adjacent free spans?"}
+    J -->|Yes| K["Coalesce spans"]
+    K --> J
+    J -->|No| L["Retain resulting free blocks"]
+    F --> M["Calculate largest block and fragmentation"]
+    E --> M
+    H --> M
+    L --> M
+    M --> N{"Operations remain?"}
+    N -->|Yes| B
+    N -->|No| O["Free blocks and outstanding allocations"]
 ```
-
-The two branches use the same input. `coalescing_allocator.py` contributes its own findings to the report assembled by `allocation_replay.py`, so the results can be inspected side by side.
 
 ## Getting started
 
