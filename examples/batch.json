@@ -1,0 +1,64 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "size": 10,
+      "operations": [
+        {
+          "type": "allocate",
+          "id": "a",
+          "size": 3
+        },
+        {
+          "type": "allocate",
+          "id": "b",
+          "size": 3
+        },
+        {
+          "type": "release",
+          "id": "a"
+        },
+        {
+          "type": "allocate",
+          "id": "c",
+          "size": 6
+        },
+        {
+          "type": "release",
+          "id": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "size": 10,
+      "operations": [
+        {
+          "type": "allocate",
+          "id": "a",
+          "size": 3
+        },
+        {
+          "type": "allocate",
+          "id": "b",
+          "size": 3
+        },
+        {
+          "type": "release",
+          "id": "a"
+        },
+        {
+          "type": "allocate",
+          "id": "c",
+          "size": 6
+        },
+        {
+          "type": "release",
+          "id": "b"
+        }
+      ]
+    }
+  }
+]
